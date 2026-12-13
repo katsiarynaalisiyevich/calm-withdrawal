@@ -79,12 +79,35 @@ h2 { font-size: 30px; }
   #how .wrap { max-width: 960px; }
   #how .pairs { grid-template-columns: repeat(3, 1fr); }
 }
-/* === cta === */
-#cta { padding: 56px 0 40px; }
-#cta h2 { font-weight: 300; margin: 0 0 24px; }
-button.btn { border: 0; font-family: inherit; line-height: 1.5; cursor: pointer; }
-#cta #soon { margin: 0; font-size: 18px; color: var(--accent); }
-#cta #soon:not(:empty) { margin-top: 16px; }
+/* === anketa === */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#anketa { padding: 56px 0 24px; scroll-margin-top: 16px; }
+#anketa h2 { font-weight: 300; margin: 0 0 24px; }
+#anketa fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+#anketa legend { font-size: 20px; font-weight: 500; padding: 0; margin: 0 0 12px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 12px;
+  border: 1px solid var(--accent); border-radius: var(--radius);
+  padding: 14px 16px; margin: 0 0 12px; cursor: pointer;
+}
+.opt:hover { background: var(--mint); }
+.opt:has(input:checked) { background: var(--mint); outline: 2px solid var(--accent); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
+.opt input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+/* === result === */
+.js .razbor { display: none; }
+.js .razbor.open { display: block; }
+.razbor { padding: 24px 0; }
+.razbor .card { border: 1px solid var(--accent); border-radius: var(--radius); padding: 24px; }
+.razbor h3 { font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 16px; }
+.razbor h4 { font-size: 18px; margin: 24px 0 8px; }
+.razbor p { margin: 0 0 8px; }
+.razbor ul { margin: 0; padding-left: 22px; }
+.razbor li { margin: 0 0 6px; }
+.razbor a { color: var(--accent); }
+.razbor .soon { margin: 0; font-size: 18px; color: var(--accent); }
+@media (max-width: 600px) { .razbor .card { padding: 20px 16px; } }
 /* === disclaimer === */
 #disclaimer { padding: 0 0 48px; }
 #disclaimer .wrap { border-top: 1px solid var(--text); padding-top: 24px; }
@@ -96,7 +119,7 @@ button.btn { border: 0; font-family: inherit; line-height: 1.5; cursor: pointer;
 <div class="wrap">
 <h1>Деньги пришли в крипте. Поможем вывести их спокойно и взвешенно.</h1>
 <p class="lead">Для тех, кто из Беларуси работает на зарубежного заказчика и впервые выводит оплату из крипты в обычные деньги.</p>
-<a class="btn" data-compare href="#cta">Сравнить пути вывода</a>
+<a class="btn" href="#anketa">Сравнить пути вывода</a>
 </div>
 </header>
 <section id="how">
@@ -108,32 +131,68 @@ button.btn { border: 0; font-family: inherit; line-height: 1.5; cursor: pointer;
 </div>
 </div>
 </section>
-<section id="cta">
+<section id="anketa">
 <div class="wrap">
-<h2>Назовите сумму, и мы покажем, сколько стоит каждый путь</h2>
-<button class="btn" type="button" data-compare>Сравнить пути вывода</button>
-<p id="soon" role="status"></p>
+<h2>Ответьте на три вопроса, и мы покажем разбор</h2>
+<form id="form" onsubmit="return false">
+<fieldset>
+<legend>Что у вас сейчас?</legend>
+<label class="opt"><input type="radio" name="situation" value="s1"><span>Получил оплату в крипте и не знаю, с чего начать</span></label>
+<label class="opt"><input type="radio" name="situation" value="s2"><span>Банк или биржа просит объяснить, откуда деньги</span></label>
+<label class="opt"><input type="radio" name="situation" value="s5"><span>Хочу понять, законно ли это</span></label>
+</fieldset>
+</form>
 </div>
 </section>
+<div id="result" aria-live="polite">
+<section class="razbor" id="s1">
+<div class="wrap"><div class="card"><h3>Получил оплату в крипте и не знаю, с чего начать</h3><p class="soon">Разбор готовится</p></div></div>
+</section>
+<section class="razbor" id="s2">
+<div class="wrap"><div class="card"><h3>Банк или биржа просит объяснить, откуда деньги</h3><p class="soon">Разбор готовится</p></div></div>
+</section>
+<section class="razbor" id="s5">
+<div class="wrap"><div class="card">
+<h3>А это вообще законно?</h3>
+<h4>Что мы поняли</h4>
+<p>Вы хотите понять, можно ли получать оплату в крипте и выводить её, и не нарушаете ли вы чего-нибудь.</p>
+<h4>На что обратить внимание</h4>
+<ul>
+<li>Честный ответ: просто «да» или «нет» дать нельзя. Он зависит от вашей ситуации, и правила меняются.</li>
+<li>Мы показываем, на какие нормы можно опереться (см. ниже), но не заменяем юриста.</li>
+<li>Там, где мы не уверены, так и скажем.</li>
+<li>Вопрос про налоги и декларирование отдельный: его не закрывают ни этот разбор, ни таблицы.</li>
+</ul>
+<h4>На что можно опереться</h4>
+<p>Три основания из блока <a href="#sources">«На чём основаны ответы»</a>: декрет о развитии цифровой экономики, статья Налогового кодекса о доходах физлиц от операций с токенами, закон о мерах по предотвращению легализации доходов.</p>
+<h4>Что неясно и что уточнить у юриста</h4>
+<ul>
+<li>Как нормы применяются к вашему случаю (заказчик за рубежом, способ получения, сумма).</li>
+<li>Нужно ли что-то декларировать и платить, и в каком порядке.</li>
+<li>Нужны ли дополнительные документы, кроме тех, что понадобятся, если банк или биржа спросит об источнике денег.</li>
+</ul>
+<h4>Следующий шаг</h4>
+<p>Задайте юристу или налоговому консультанту два вопроса: «Как правильно оформить мой случай?» и «Что нужно подать и когда?» Возьмите с собой договор или переписку с заказчиком, акт или счёт, выписку из кошелька.</p>
+</div></div>
+</section>
+</div>
 <footer id="disclaimer">
 <div class="wrap">
-<p>Это не юридическая и не налоговая консультация. Правила меняются. Там, где мы не уверены, так и скажем: проверьте у юриста или налогового консультанта.</p>
+<p>Это не юридическая и не налоговая консультация</p>
 </div>
 </footer>
 <script>
-function showSoon() {
-  var soon = document.getElementById('soon');
-  if (!soon) return;
-  soon.textContent = 'Помощник пока в разработке';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  soon.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-}
-document.querySelectorAll('[data-compare]').forEach(function (el) {
-  el.addEventListener('click', function (e) {
-    e.preventDefault();
-    showSoon();
+document.documentElement.classList.add('js');
+function showRazbor(id) {
+  document.querySelectorAll('.razbor').forEach(function (el) {
+    el.classList.toggle('open', el.id === id);
   });
+}
+document.querySelectorAll('input[name="situation"]').forEach(function (r) {
+  r.addEventListener('change', function () { showRazbor(r.value); });
 });
+var checked = document.querySelector('input[name="situation"]:checked');
+if (checked) showRazbor(checked.value);
 </script>
 </body>
 </html>
