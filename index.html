@@ -111,6 +111,13 @@ html { scroll-behavior: smooth; }
 #q2 { margin-top: 24px; }
 .js #q2 { display: none; }
 .js #q2.show { display: block; }
+#q3 { margin-top: 24px; }
+.js #q3 { display: none; }
+.js #q3.show { display: block; }
+.docs-line { margin: 0 0 8px; font-weight: 500; color: var(--accent); }
+.docs-line[hidden] { display: none; }
+.razbor .checklist { list-style: none; padding-left: 0; }
+.checklist li { margin: 0 0 8px; }
 #amount {
   display: block; width: 100%; max-width: 280px; font: inherit; font-size: 18px;
   padding: 12px 14px; border: 1px solid var(--accent); border-radius: var(--radius);
@@ -166,6 +173,12 @@ html { scroll-behavior: smooth; }
 <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 3 000" aria-describedby="amount-hint">
 <p class="hint" id="amount-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
 </fieldset>
+<fieldset id="q3">
+<legend>Есть ли договор и акт или счёт?</legend>
+<label class="opt"><input type="radio" name="docs" value="yes"><span>Да</span></label>
+<label class="opt"><input type="radio" name="docs" value="partly"><span>Частично</span></label>
+<label class="opt"><input type="radio" name="docs" value="no"><span>Нет</span></label>
+</fieldset>
 </form>
 </div>
 </section>
@@ -180,6 +193,15 @@ html { scroll-behavior: smooth; }
 <li>У разных путей разные комиссии и сроки. Самый удобный не всегда самый дешёвый.</li>
 <li>Банк или биржа могут спросить, откуда деньги. Лучше подготовить ответ заранее.</li>
 <li>Налоги и декларирование этот разбор не считает: это вопрос к юристу или налоговому консультанту.</li>
+</ul>
+<h4>Что собрать</h4>
+<p class="docs-line" id="docs-line" hidden></p>
+<ul class="checklist">
+<li>☐ Договор или переписка с заказчиком, из которых видно, за какую работу платят.</li>
+<li>☐ Акт, инвойс или счёт на оплату.</li>
+<li>☐ Идентификатор транзакции (хеш) и адрес кошелька, на который пришли деньги.</li>
+<li>☐ Скриншот или выписка из кошелька с датой и суммой.</li>
+<li>☐ Ваши заметки: что за работа, за какой период, в какой валюте договорились.</li>
 </ul>
 <h4>Сравнение путей</h4>
 <div id="cmp-box">
@@ -295,15 +317,31 @@ function updateAmount() {
 function showAmountQuestion(on) {
   document.getElementById('q2').classList.toggle('show', on);
 }
+var DOCS_LINES = {
+  yes: 'Хорошо, что документы есть. Проверьте по списку, что ничего не забыли.',
+  partly: 'Соберите недостающее. Хватит того, что есть, главное показать цепочку: кто, за что, когда.',
+  no: 'Начните с договора или переписки с заказчиком, это главное.'
+};
+function updateDocs() {
+  var c = document.querySelector('input[name="docs"]:checked');
+  var line = document.getElementById('docs-line');
+  line.hidden = !c;
+  line.textContent = c ? DOCS_LINES[c.value] : '';
+}
 function onSituation(v) {
   showRazbor(v);
   showAmountQuestion(v === 's1');
+  document.getElementById('q3').classList.toggle('show', v === 's1');
   if (v === 's1') updateAmount();
 }
 document.querySelectorAll('input[name="situation"]').forEach(function (r) {
   r.addEventListener('change', function () { onSituation(r.value); });
 });
 document.getElementById('amount').addEventListener('input', updateAmount);
+document.querySelectorAll('input[name="docs"]').forEach(function (r) {
+  r.addEventListener('change', updateDocs);
+});
+updateDocs();
 var checked = document.querySelector('input[name="situation"]:checked');
 if (checked) onSituation(checked.value);
 </script>
