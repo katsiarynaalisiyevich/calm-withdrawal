@@ -96,10 +96,13 @@ html { scroll-behavior: smooth; }
 .opt:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
 .opt input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
 /* === result === */
-.js .razbor { display: none; }
-.js .razbor.open { display: block; }
 .razbor { padding: 24px 0; }
 .razbor .card { border: 1px solid var(--accent); border-radius: var(--radius); padding: 24px; }
+.razbor summary { font-family: Georgia, serif; font-size: 22px; cursor: pointer; line-height: 1.3; }
+.razbor details[open] > summary { margin-bottom: 16px; }
+.razbor { scroll-margin-top: 16px; }
+.razbor .copy-link { margin-top: 24px; font-size: 16px; padding: 12px 20px; }
+.pick { font-weight: 300; margin: 24px 0 0; }
 .razbor h3 { font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 16px; }
 .razbor h4 { font-size: 18px; margin: 24px 0 8px; }
 .razbor p { margin: 0 0 8px; }
@@ -181,9 +184,10 @@ html { scroll-behavior: smooth; }
 </form>
 </div>
 </section>
-<div id="result" aria-live="polite">
+<div id="result">
+<div class="wrap"><h2 class="pick">Или выберите ситуацию сами</h2></div>
 <section class="razbor" id="s1">
-<div class="wrap"><div class="card"><h3>Получил оплату в крипте и не знаю, с чего начать</h3>
+<div class="wrap"><details class="card"><summary>Получил оплату в крипте и не знаю, с чего начать</summary>
 <h4>Что мы поняли</h4>
 <p>Вы работаете на зарубежного заказчика, он заплатил в крипте (для примера: <span class="amt-example">3 000</span> USDT), и вы хотите превратить это в обычные деньги, ничего не нарушив и не потеряв лишнего на комиссиях.</p>
 <h4>На что обратить внимание</h4>
@@ -214,10 +218,12 @@ html { scroll-behavior: smooth; }
 </div>
 <p class="hint cmp-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
 <h4>Следующий шаг</h4>
-<p>Соберите документы, пока деньги ещё не выведены, и сравните пути на вашей сумме. Если сомневаетесь в налогах или в оформлении, спросите юриста или налогового консультанта.</p></div></div>
+<p>Соберите документы, пока деньги ещё не выведены, и сравните пути на вашей сумме. Если сомневаетесь в налогах или в оформлении, спросите юриста или налогового консультанта.</p>
+<p><button type="button" class="btn copy-link">Скопировать ссылку на этот разбор</button></p>
+</details></div>
 </section>
 <section class="razbor" id="s2">
-<div class="wrap"><div class="card"><h3>Банк или биржа просит объяснить, откуда деньги</h3>
+<div class="wrap"><details class="card"><summary>Банк или биржа просит объяснить, откуда деньги</summary>
 <h4>Что мы поняли</h4>
 <p>Вы вывели сумму, после которой банк или биржа вправе задать вопросы об источнике средств, и теперь вас просят подтвердить, откуда деньги.</p>
 <h4>На что обратить внимание</h4>
@@ -247,11 +253,12 @@ html { scroll-behavior: smooth; }
 </div>
 <p class="hint cmp-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
 <h4>Следующий шаг</h4>
-<p>Подготовьте пакет документов и ответьте в срок, который назвала организация. Если вопросов много или ответ непонятен, обратитесь к юристу до того, как отправлять документы.</p></div></div>
+<p>Подготовьте пакет документов и ответьте в срок, который назвала организация. Если вопросов много или ответ непонятен, обратитесь к юристу до того, как отправлять документы.</p>
+<p><button type="button" class="btn copy-link">Скопировать ссылку на этот разбор</button></p>
+</details></div>
 </section>
 <section class="razbor" id="s5">
-<div class="wrap"><div class="card">
-<h3>А это вообще законно?</h3>
+<div class="wrap"><details class="card"><summary>А это вообще законно?</summary>
 <h4>Что мы поняли</h4>
 <p>Вы хотите понять, можно ли получать оплату в крипте и выводить её, и не нарушаете ли вы чего-нибудь.</p>
 <h4>На что обратить внимание</h4>
@@ -271,7 +278,8 @@ html { scroll-behavior: smooth; }
 </ul>
 <h4>Следующий шаг</h4>
 <p>Задайте юристу или налоговому консультанту два вопроса: «Как правильно оформить мой случай?» и «Что нужно подать и когда?» Возьмите с собой договор или переписку с заказчиком, акт или счёт, выписку из кошелька.</p>
-</div></div>
+<p><button type="button" class="btn copy-link">Скопировать ссылку на этот разбор</button></p>
+</details></div>
 </section>
 </div>
 <footer id="disclaimer">
@@ -283,9 +291,49 @@ html { scroll-behavior: smooth; }
 document.documentElement.classList.add('js');
 function showRazbor(id) {
   document.querySelectorAll('.razbor').forEach(function (el) {
-    el.classList.toggle('open', el.id === id);
+    el.querySelector('details').open = el.id === id;
   });
+  var t = document.getElementById(id);
+  if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+function openFromHash() {
+  var id = location.hash.slice(1);
+  var el = id && document.getElementById(id);
+  if (el && el.classList.contains('razbor')) {
+    el.querySelector('details').open = true;
+    el.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange', openFromHash);
+function copyText(text, done) {
+  var ok = function () { done(true); };
+  var fail = function () { done(false); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(ok, fail);
+  } else fail();
+}
+document.querySelectorAll('.copy-link').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var url = location.origin + location.pathname + '#' + b.closest('.razbor').id;
+    if (location.protocol === 'file:') url = location.href.split('#')[0] + '#' + b.closest('.razbor').id;
+    var old = b.textContent;
+    copyText(url, function (ok) {
+      if (ok) {
+        b.textContent = 'Ссылка скопирована';
+        setTimeout(function () { b.textContent = old; }, 2000);
+      } else {
+        var sp = document.createElement('p');
+        sp.className = 'link-text';
+        sp.textContent = url;
+        var prev = b.parentNode.nextSibling;
+        b.parentNode.parentNode.querySelectorAll('.link-text').forEach(function (x) { x.remove(); });
+        b.parentNode.after(sp);
+        var r = document.createRange(); r.selectNodeContents(sp);
+        var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+    });
+  });
+});
 var PATHS = [
   { name: 'Наша биржа', pct: 1.0, fix: 2, term: 'несколько часов', ours: true },
   { name: 'Сторонний обменник', pct: 0.5, fix: 5, term: 'несколько часов' },
@@ -378,6 +426,7 @@ document.querySelectorAll('input[name="docs"]').forEach(function (r) {
 updateDocs();
 var checked = document.querySelector('input[name="situation"]:checked');
 if (checked) onSituation(checked.value);
+else openFromHash();
 </script>
 </body>
 </html>
