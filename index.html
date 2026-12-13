@@ -106,7 +106,6 @@ html { scroll-behavior: smooth; }
 .razbor ul { margin: 0; padding-left: 22px; }
 .razbor li { margin: 0 0 6px; }
 .razbor a { color: var(--accent); }
-.razbor .soon { margin: 0; font-size: 18px; color: var(--accent); }
 @media (max-width: 600px) { .razbor .card { padding: 20px 16px; } }
 #q2 { margin-top: 24px; }
 .js #q2 { display: none; }
@@ -195,7 +194,7 @@ html { scroll-behavior: smooth; }
 <li>Налоги и декларирование этот разбор не считает: это вопрос к юристу или налоговому консультанту.</li>
 </ul>
 <h4>Что собрать</h4>
-<p class="docs-line" id="docs-line" hidden></p>
+<p class="docs-line" hidden></p>
 <ul class="checklist">
 <li>☐ Договор или переписка с заказчиком, из которых видно, за какую работу платят.</li>
 <li>☐ Акт, инвойс или счёт на оплату.</li>
@@ -204,21 +203,51 @@ html { scroll-behavior: smooth; }
 <li>☐ Ваши заметки: что за работа, за какой период, в какой валюте договорились.</li>
 </ul>
 <h4>Сравнение путей</h4>
-<div id="cmp-box">
-<div class="cmp-wrap"><table class="cmp"><thead><tr><th>Путь</th><th>Комиссия</th><th>Срок</th><th>На руки</th></tr></thead><tbody id="cmp-body">
+<div class="cmp-box">
+<div class="cmp-wrap"><table class="cmp"><thead><tr><th>Путь</th><th>Комиссия</th><th>Срок</th><th>На руки</th></tr></thead><tbody class="cmp-body">
 <tr class="best"><td>Сторонний обменник</td><td>0,5% (15) + 5 = 20 USDT</td><td>несколько часов</td><td>2 980 USDT</td></tr>
 <tr><td>Другая биржа</td><td>0,8% (24) + 3 = 27 USDT</td><td>1–2 дня</td><td>2 973 USDT</td></tr>
 <tr><td>Наша биржа</td><td>1,0% (30) + 2 = 32 USDT</td><td>несколько часов</td><td>2 968 USDT</td></tr>
 </tbody></table></div>
 <p class="cmp-note">Вымышленный пример. Налог считается отдельно.</p>
-<p class="cmp-phrase" id="cmp-phrase">На вашей сумме дешевле всего сторонний обменник, разница с нашей биржей 12 USDT.</p>
+<p class="cmp-phrase">На вашей сумме дешевле всего сторонний обменник, разница с нашей биржей 12 USDT.</p>
 </div>
-<p class="hint" id="cmp-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
+<p class="hint cmp-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
 <h4>Следующий шаг</h4>
 <p>Соберите документы, пока деньги ещё не выведены, и сравните пути на вашей сумме. Если сомневаетесь в налогах или в оформлении, спросите юриста или налогового консультанта.</p></div></div>
 </section>
 <section class="razbor" id="s2">
-<div class="wrap"><div class="card"><h3>Банк или биржа просит объяснить, откуда деньги</h3><p class="soon">Разбор готовится</p></div></div>
+<div class="wrap"><div class="card"><h3>Банк или биржа просит объяснить, откуда деньги</h3>
+<h4>Что мы поняли</h4>
+<p>Вы вывели сумму, после которой банк или биржа вправе задать вопросы об источнике средств, и теперь вас просят подтвердить, откуда деньги.</p>
+<h4>На что обратить внимание</h4>
+<ul>
+<li>Такой вопрос не означает, что вы что-то нарушили: у организаций есть обязанность проверять происхождение денег. Конкретный порог не называем: он зависит от организации и может меняться.</li>
+<li>Отвечайте фактами и документами, а не объяснениями «на словах».</li>
+<li>Если части документов нет, скажите об этом прямо и предложите то, что есть.</li>
+<li>Не отправляйте лишнего: паспортные данные и данные кошелька только тем, кто имеет право их запрашивать.</li>
+</ul>
+<h4>Что собрать</h4>
+<p class="docs-line" hidden></p>
+<ul class="checklist">
+<li>☐ Договор или подтверждение работы с заказчиком.</li>
+<li>☐ Акты, инвойсы, счета за период.</li>
+<li>☐ Переписка, где видно, за что и когда заплатили.</li>
+<li>☐ Выписка из кошелька или обменника с датами и суммами.</li>
+<li>☐ Короткое пояснение на одной странице: кто заплатил, за что, когда, как деньги дошли до вас.</li>
+</ul>
+<h4>Сравнение путей</h4>
+<div class="cmp-box">
+<div class="cmp-wrap"><table class="cmp"><thead><tr><th>Путь</th><th>На руки</th></tr></thead><tbody class="cmp-body" data-short>
+<tr class="best"><td>Сторонний обменник</td><td>2 980 USDT</td></tr>
+<tr><td>Другая биржа</td><td>2 973 USDT</td></tr>
+<tr><td>Наша биржа</td><td>2 968 USDT</td></tr>
+</tbody></table></div>
+<p class="cmp-note">Вымышленный пример.</p>
+</div>
+<p class="hint cmp-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
+<h4>Следующий шаг</h4>
+<p>Подготовьте пакет документов и ответьте в срок, который назвала организация. Если вопросов много или ответ непонятен, обратитесь к юристу до того, как отправлять документы.</p></div></div>
 </section>
 <section class="razbor" id="s5">
 <div class="wrap"><div class="card">
@@ -283,11 +312,14 @@ function renderCompare(amount) {
   rows.sort(function (a, b) { return b.net - a.net; });
   var ours = rows.filter(function (r) { return r.p.ours; })[0];
   var best = rows[0];
-  document.getElementById('cmp-body').innerHTML = rows.map(function (r) {
-    return '<tr' + (r === best ? ' class="best"' : '') + '><td>' + r.p.name + '</td><td>' +
-      r.p.pct.toFixed(1).replace('.', ',') + '% (' + fmt(r.pctPart) + ') + ' + fmt(r.p.fix) + ' = ' + fmt(r.fee) +
-      ' USDT</td><td>' + r.p.term + '</td><td>' + fmt(r.net) + ' USDT</td></tr>';
-  }).join('');
+  document.querySelectorAll('.cmp-body').forEach(function (body) {
+    var short = body.hasAttribute('data-short');
+    body.innerHTML = rows.map(function (r) {
+      return '<tr' + (r === best ? ' class="best"' : '') + '><td>' + r.p.name + '</td>' + (short ? '' :
+        '<td>' + r.p.pct.toFixed(1).replace('.', ',') + '% (' + fmt(r.pctPart) + ') + ' + fmt(r.p.fix) + ' = ' + fmt(r.fee) +
+        ' USDT</td><td>' + r.p.term + '</td>') + '<td>' + fmt(r.net) + ' USDT</td></tr>';
+    }).join('');
+  });
   var phrase;
   if (best.p.ours) {
     var next = rows[1];
@@ -299,7 +331,7 @@ function renderCompare(amount) {
     phrase = 'На вашей сумме дешевле всего ' + best.p.name.toLowerCase() + ', разница с нашей биржей ' +
       fmt(best.net - ours.net) + ' USDT.';
   }
-  document.getElementById('cmp-phrase').textContent = phrase;
+  document.querySelectorAll('.cmp-phrase').forEach(function (el) { el.textContent = phrase; });
 }
 function updateAmount() {
   var input = document.getElementById('amount');
@@ -307,8 +339,8 @@ function updateAmount() {
   var ok = amount !== null;
   input.setAttribute('aria-invalid', ok ? 'false' : 'true');
   document.getElementById('amount-hint').hidden = ok;
-  document.getElementById('cmp-hint').hidden = ok;
-  document.getElementById('cmp-box').hidden = !ok;
+  document.querySelectorAll('.cmp-hint').forEach(function (el) { el.hidden = ok; });
+  document.querySelectorAll('.cmp-box').forEach(function (el) { el.hidden = !ok; });
   if (ok) {
     renderCompare(amount);
     document.querySelector('.amt-example').textContent = fmt(amount);
@@ -324,15 +356,17 @@ var DOCS_LINES = {
 };
 function updateDocs() {
   var c = document.querySelector('input[name="docs"]:checked');
-  var line = document.getElementById('docs-line');
-  line.hidden = !c;
-  line.textContent = c ? DOCS_LINES[c.value] : '';
+  document.querySelectorAll('.docs-line').forEach(function (line) {
+    line.hidden = !c;
+    line.textContent = c ? DOCS_LINES[c.value] : '';
+  });
 }
 function onSituation(v) {
   showRazbor(v);
-  showAmountQuestion(v === 's1');
-  document.getElementById('q3').classList.toggle('show', v === 's1');
-  if (v === 's1') updateAmount();
+  var asks = v === 's1' || v === 's2';
+  showAmountQuestion(asks);
+  document.getElementById('q3').classList.toggle('show', asks);
+  if (asks) updateAmount();
 }
 document.querySelectorAll('input[name="situation"]').forEach(function (r) {
   r.addEventListener('change', function () { onSituation(r.value); });
