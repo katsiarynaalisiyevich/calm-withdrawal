@@ -108,6 +108,26 @@ html { scroll-behavior: smooth; }
 .razbor a { color: var(--accent); }
 .razbor .soon { margin: 0; font-size: 18px; color: var(--accent); }
 @media (max-width: 600px) { .razbor .card { padding: 20px 16px; } }
+#q2 { margin-top: 24px; }
+.js #q2 { display: none; }
+.js #q2.show { display: block; }
+#amount {
+  display: block; width: 100%; max-width: 280px; font: inherit; font-size: 18px;
+  padding: 12px 14px; border: 1px solid var(--accent); border-radius: var(--radius);
+}
+#amount:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+#amount[aria-invalid="true"] { border-color: var(--text); border-width: 2px; }
+.hint { margin: 8px 0 0; font-size: 16px; }
+.hint[hidden] { display: none; }
+.cmp-wrap { overflow-x: auto; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--mint); }
+.cmp th { font-weight: 600; border-bottom: 2px solid var(--accent); }
+.cmp td:last-child, .cmp th:last-child { text-align: right; white-space: nowrap; }
+.cmp tr.best td { background: var(--mint); }
+.cmp-note { font-size: 14px; margin: 8px 0 0; }
+.cmp-phrase { margin: 12px 0 0; font-weight: 500; }
+@media (max-width: 600px) { .cmp { font-size: 14px; } .cmp th, .cmp td { padding: 8px 4px; } }
 /* === disclaimer === */
 #disclaimer { padding: 0 0 48px; }
 #disclaimer .wrap { border-top: 1px solid var(--text); padding-top: 24px; }
@@ -141,12 +161,39 @@ html { scroll-behavior: smooth; }
 <label class="opt"><input type="radio" name="situation" value="s2"><span>Банк или биржа просит объяснить, откуда деньги</span></label>
 <label class="opt"><input type="radio" name="situation" value="s5"><span>Хочу понять, законно ли это</span></label>
 </fieldset>
+<fieldset id="q2">
+<legend><label for="amount">Какая сумма в USDT?</label></legend>
+<input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 3 000" aria-describedby="amount-hint">
+<p class="hint" id="amount-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
+</fieldset>
 </form>
 </div>
 </section>
 <div id="result" aria-live="polite">
 <section class="razbor" id="s1">
-<div class="wrap"><div class="card"><h3>Получил оплату в крипте и не знаю, с чего начать</h3><p class="soon">Разбор готовится</p></div></div>
+<div class="wrap"><div class="card"><h3>Получил оплату в крипте и не знаю, с чего начать</h3>
+<h4>Что мы поняли</h4>
+<p>Вы работаете на зарубежного заказчика, он заплатил в крипте (для примера: <span class="amt-example">3 000</span> USDT), и вы хотите превратить это в обычные деньги, ничего не нарушив и не потеряв лишнего на комиссиях.</p>
+<h4>На что обратить внимание</h4>
+<ul>
+<li>Сумма и дата поступления: сохраните запись о том, когда и от кого пришли деньги.</li>
+<li>У разных путей разные комиссии и сроки. Самый удобный не всегда самый дешёвый.</li>
+<li>Банк или биржа могут спросить, откуда деньги. Лучше подготовить ответ заранее.</li>
+<li>Налоги и декларирование этот разбор не считает: это вопрос к юристу или налоговому консультанту.</li>
+</ul>
+<h4>Сравнение путей</h4>
+<div id="cmp-box">
+<div class="cmp-wrap"><table class="cmp"><thead><tr><th>Путь</th><th>Комиссия</th><th>Срок</th><th>На руки</th></tr></thead><tbody id="cmp-body">
+<tr class="best"><td>Сторонний обменник</td><td>0,5% (15) + 5 = 20 USDT</td><td>несколько часов</td><td>2 980 USDT</td></tr>
+<tr><td>Другая биржа</td><td>0,8% (24) + 3 = 27 USDT</td><td>1–2 дня</td><td>2 973 USDT</td></tr>
+<tr><td>Наша биржа</td><td>1,0% (30) + 2 = 32 USDT</td><td>несколько часов</td><td>2 968 USDT</td></tr>
+</tbody></table></div>
+<p class="cmp-note">Вымышленный пример. Налог считается отдельно.</p>
+<p class="cmp-phrase" id="cmp-phrase">На вашей сумме дешевле всего сторонний обменник, разница с нашей биржей 12 USDT.</p>
+</div>
+<p class="hint" id="cmp-hint" hidden>Введите сумму от 100 до 100 000 USDT</p>
+<h4>Следующий шаг</h4>
+<p>Соберите документы, пока деньги ещё не выведены, и сравните пути на вашей сумме. Если сомневаетесь в налогах или в оформлении, спросите юриста или налогового консультанта.</p></div></div>
 </section>
 <section class="razbor" id="s2">
 <div class="wrap"><div class="card"><h3>Банк или биржа просит объяснить, откуда деньги</h3><p class="soon">Разбор готовится</p></div></div>
@@ -188,11 +235,77 @@ function showRazbor(id) {
     el.classList.toggle('open', el.id === id);
   });
 }
+var PATHS = [
+  { name: 'Наша биржа', pct: 1.0, fix: 2, term: 'несколько часов', ours: true },
+  { name: 'Сторонний обменник', pct: 0.5, fix: 5, term: 'несколько часов' },
+  { name: 'Другая биржа', pct: 0.8, fix: 3, term: '1–2 дня' }
+];
+function r2(x) { return Math.round(x * 100) / 100; }
+function fmt(x) {
+  var p = String(r2(x)).split('.');
+  p[0] = p[0].replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+  return p.join(',');
+}
+function parseAmount(v) {
+  var t = v.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(t)) return null;
+  var n = parseFloat(t);
+  return (n >= 100 && n <= 100000) ? n : null;
+}
+function renderCompare(amount) {
+  var rows = PATHS.map(function (p) {
+    var pctPart = r2(amount * p.pct / 100);
+    var fee = r2(pctPart + p.fix);
+    return { p: p, pctPart: pctPart, fee: fee, net: r2(amount - fee) };
+  });
+  rows.sort(function (a, b) { return b.net - a.net; });
+  var ours = rows.filter(function (r) { return r.p.ours; })[0];
+  var best = rows[0];
+  document.getElementById('cmp-body').innerHTML = rows.map(function (r) {
+    return '<tr' + (r === best ? ' class="best"' : '') + '><td>' + r.p.name + '</td><td>' +
+      r.p.pct.toFixed(1).replace('.', ',') + '% (' + fmt(r.pctPart) + ') + ' + fmt(r.p.fix) + ' = ' + fmt(r.fee) +
+      ' USDT</td><td>' + r.p.term + '</td><td>' + fmt(r.net) + ' USDT</td></tr>';
+  }).join('');
+  var phrase;
+  if (best.p.ours) {
+    var next = rows[1];
+    phrase = best.net === next.net
+      ? 'На вашей сумме наша биржа стоит столько же, сколько ' + next.p.name.toLowerCase() + ': разница 0 USDT.'
+      : 'На вашей сумме дешевле всего наша биржа: следующий путь (' + next.p.name.toLowerCase() +
+        ') даёт на руки на ' + fmt(best.net - next.net) + ' USDT меньше.';
+  } else {
+    phrase = 'На вашей сумме дешевле всего ' + best.p.name.toLowerCase() + ', разница с нашей биржей ' +
+      fmt(best.net - ours.net) + ' USDT.';
+  }
+  document.getElementById('cmp-phrase').textContent = phrase;
+}
+function updateAmount() {
+  var input = document.getElementById('amount');
+  var amount = parseAmount(input.value);
+  var ok = amount !== null;
+  input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+  document.getElementById('amount-hint').hidden = ok;
+  document.getElementById('cmp-hint').hidden = ok;
+  document.getElementById('cmp-box').hidden = !ok;
+  if (ok) {
+    renderCompare(amount);
+    document.querySelector('.amt-example').textContent = fmt(amount);
+  }
+}
+function showAmountQuestion(on) {
+  document.getElementById('q2').classList.toggle('show', on);
+}
+function onSituation(v) {
+  showRazbor(v);
+  showAmountQuestion(v === 's1');
+  if (v === 's1') updateAmount();
+}
 document.querySelectorAll('input[name="situation"]').forEach(function (r) {
-  r.addEventListener('change', function () { showRazbor(r.value); });
+  r.addEventListener('change', function () { onSituation(r.value); });
 });
+document.getElementById('amount').addEventListener('input', updateAmount);
 var checked = document.querySelector('input[name="situation"]:checked');
-if (checked) showRazbor(checked.value);
+if (checked) onSituation(checked.value);
 </script>
 </body>
 </html>
