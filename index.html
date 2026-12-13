@@ -137,6 +137,15 @@ html { scroll-behavior: smooth; }
 .cmp-note { font-size: 14px; margin: 8px 0 0; }
 .cmp-phrase { margin: 12px 0 0; font-weight: 500; }
 @media (max-width: 600px) { .cmp { font-size: 14px; } .cmp th, .cmp td { padding: 8px 4px; } }
+/* === sources, share === */
+#sources, #share { padding: 32px 0; scroll-margin-top: 16px; }
+#sources h2, #share h2 { font-weight: 300; }
+#sources ul { margin: 0; padding-left: 22px; }
+#sources li { margin: 0 0 12px; }
+#sources a { color: var(--accent); }
+#sources .why { display: block; }
+#share p { margin: 0 0 16px; }
+.link-text { overflow-wrap: anywhere; user-select: all; }
 /* === disclaimer === */
 #disclaimer { padding: 0 0 48px; }
 #disclaimer .wrap { border-top: 1px solid var(--text); padding-top: 24px; }
@@ -282,6 +291,23 @@ html { scroll-behavior: smooth; }
 </details></div>
 </section>
 </div>
+<section id="sources">
+<div class="wrap">
+<h2>На чём основаны ответы</h2>
+<ul>
+<li><a href="https://pravo.by/document/?guid=3961&amp;p0=Pd1700008" target="_blank" rel="noopener">Декрет Президента Республики Беларусь от 21.12.2017 № 8 «О развитии цифровой экономики»</a><span class="why">физлица вправе хранить, обменивать, продавать токены</span></li>
+<li><a href="https://nalog.gov.by/tax_code/" target="_blank" rel="noopener">Налоговый кодекс, статья 202-1 (доходы физлиц от операций с токенами)</a><span class="why">налогообложение, декларация</span></li>
+<li><a href="https://pravo.by/document/?guid=3961&amp;p0=H11400165" target="_blank" rel="noopener">Закон от 30.06.2014 № 165-З о мерах по предотвращению легализации доходов</a><span class="why">почему банк или биржа спрашивает источник средств</span></li>
+</ul>
+</div>
+</section>
+<section id="share">
+<div class="wrap">
+<h2>Знаете, кому это нужно?</h2>
+<p>Перешлите ссылку тому, кто получил оплату в крипте и не знает, с чего начать</p>
+<p><button type="button" class="btn copy-link">Скопировать ссылку на страницу</button></p>
+</div>
+</section>
 <footer id="disclaimer">
 <div class="wrap">
 <p>Это не юридическая и не налоговая консультация</p>
@@ -314,8 +340,10 @@ function copyText(text, done) {
 }
 document.querySelectorAll('.copy-link').forEach(function (b) {
   b.addEventListener('click', function () {
-    var url = location.origin + location.pathname + '#' + b.closest('.razbor').id;
-    if (location.protocol === 'file:') url = location.href.split('#')[0] + '#' + b.closest('.razbor').id;
+    var rz = b.closest('.razbor');
+    var hash = rz ? '#' + rz.id : '';
+    var url = location.origin + location.pathname + hash;
+    if (location.protocol === 'file:') url = location.href.split('#')[0] + hash;
     var old = b.textContent;
     copyText(url, function (ok) {
       if (ok) {
